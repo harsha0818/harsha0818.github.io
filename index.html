@@ -1,43 +1,126 @@
 <!DOCTYPE html>
 <html>
-  <title> HR MOVIES</title>
+  <title>red.rabbit</title>
   <style>
-    body{
-      color :hwb(0 4% 85%);
-      background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-     }
+    * {
+      box-sizing: border-box;
+    }
 
-.main-container {
-    min-height: 100vh;
-    background: transparent;
+    html, body {
+      margin: 0;
+      min-height: 100%;
     }
-    
-    marquee{
+
+    body {
+      min-height: 100vh;
+      color: #f4f7ff;
+      background: #050510;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Animated neon light waves behind all page content */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -45%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 30%, #00e5ff80, transparent 35%),
+        radial-gradient(ellipse at 80% 40%, #a020f080, transparent 35%),
+        radial-gradient(ellipse at 50% 85%, #ff00aa70, transparent 35%);
+      filter: blur(65px);
+      animation: neonWaves 12s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes neonWaves {
+      0%   { transform: translate(-5%, -5%) rotate(0deg); }
+      50%  { transform: translate(5%, 5%) rotate(15deg); }
+      100% { transform: translate(-3%, 8%) rotate(-15deg); }
+    }
+
+    .main-container {
+      min-height: 100vh;
+      background: transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    marquee {
+      display: block;
       font-size: 24px;
-      background-color: antiquewhite;
-      color: black;
+      padding: 10px 0;
+      background: rgba(5, 5, 16, 0.55);
+      color: #00e5ff;
+      text-shadow: 0 0 8px #00e5ff, 0 0 16px #00e5ff;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.55);
     }
-    h1{
-      font-size:14px
+
+    form {
+      margin: 35px 16px 24px;
+      padding: 22px;
+      border: 1px solid rgba(0, 229, 255, 0.8);
+      border-radius: 16px;
+      background: rgba(5, 5, 20, 0.58);
+      box-shadow:
+        0 0 12px rgba(0, 229, 255, 0.35),
+        inset 0 0 18px rgba(160, 32, 240, 0.12);
+      backdrop-filter: blur(8px);
     }
-    </style>
+
+    h1 {
+      font-size: 18px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+    }
+
+    p {
+      line-height: 1.7;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: 1px solid #00e5ff;
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+      font-weight: bold;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #ff00aa;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before {
+        animation: none;
+      }
+    }
+  </style>
   <body>
-    <marquee class="announcement">HELLO EVERY ONE </marquee>
+    <marquee class="announcement">HELLO EVERY ONE THIS IS YOUR HR </marquee>
     <form>
       <h1>
         THIS IS INFORMED YOU THAT WE ARE HEARING YOUR WORDS
       </h1>
       <p>
-        Hello!
-        This is your friend, we are tring to get update with your opinion about us
-        if you have any idea or any change <b>you can say me</b>
+        Hello!<br>
+        This is your friend, we are tring to get update with your opinion about us<br>
+        If you have any idea or any change <b>you can say me</b>
         <br><b> CONTACTS :</b><br>
         <i><b>Email :support.hr0818@gmail.com</b><br>
         <b> Instagram : red.rabbit_0</b></i>
       </p>
-      <button a herf="instagram.com/red.raddit_0"> INSTAGRAM</button>
+      <a href="https://www.instagram.com/red.rabbit_0/" target="_blank" rel="noopener noreferrer"><button type="button">INSTAGRAM</button></a>
+      <a href="mailto:support.hr0818@gmail.com?subject=Website%20Feedback&body=Hello%2C%20I%20want%20to%20share%20my%20feedback.">
+      <button type="button">SEND EMAIL</button>
+      </a>
     </form>
   </body>
 </html>
