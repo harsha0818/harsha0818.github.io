@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>red.rabbit</title>
   <style>
     * {
@@ -98,6 +98,50 @@
       outline-offset: 3px;
     }
 
+
+    /* Neon global visitor counter */
+    .visitor-counter {
+      width: min(280px, calc(100% - 32px));
+      margin: 24px auto 40px;
+      padding: 20px 16px;
+      text-align: center;
+      background: rgba(5, 5, 20, 0.78);
+      border: 1px solid #00e5ff;
+      border-radius: 16px;
+      box-shadow: 0 0 10px rgba(0,229,255,.65),
+                  0 0 28px rgba(0,229,255,.25),
+                  inset 0 0 16px rgba(0,229,255,.10);
+      backdrop-filter: blur(8px);
+    }
+
+    .visitor-counter-title {
+      margin: 0 0 14px;
+      color: #00e5ff;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px #00e5ff;
+    }
+
+    .visitor-counter .counterapi {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00e5ff !important;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-shadow: 0 0 6px #00e5ff, 0 0 16px #00e5ff;
+    }
+
+    .visitor-counter-footer {
+      margin: 12px 0 0;
+      color: #a8f8ff;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       body::before {
         animation: none;
@@ -112,7 +156,7 @@
       </h1>
       <p>
         Hello!<br>
-        This is your friend, we are trying to get update with your opinion about us<br>
+        This is your friend, we are tring to get update with your opinion about us<br>
         If you have any idea or any change <b>you can say me</b>
         <br><b> CONTACTS :</b><br>
         <i><b>Email :support.hr0818@gmail.com</b><br>
@@ -123,5 +167,24 @@
       <button type="button">SEND EMAIL</button>
       </a>
     </form>
+
+    <!-- Global website visit counter -->
+    <section class="visitor-counter" aria-label="Global website visit counter">
+      <h2 class="visitor-counter-title">✦ TOTAL WEBSITE VISITS ✦</h2>
+      <div class="counterapi"
+           ns="harsha0818.github.io"
+           key="website-total"
+           noCss="true"
+           noIcon="true"
+           noLink="true"
+           style="min-height:44px">
+        Loading visits...
+      </div>
+      <p class="visitor-counter-footer">GLOBAL VISITOR COUNTER</p>
+    </section>
+
+    <!-- CounterAPI requires jQuery; load it before the counter library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://counterapi.com/c.js?ns=harsha0818.github.io" async></script>
   </body>
 </html>
